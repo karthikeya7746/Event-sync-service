@@ -1,10 +1,10 @@
 # Event Sync Service
 
-A Capco take-home that reconciles client meetings from a CRM export and a Calendar export into one read-only list, with source provenance and visible conflicts.
+A Capco take-home assessment that combines client meetings from CRM and Calendar into a single read-only list, showing where the information comes from and highlighting any differences between the two sources.
 
 Sales teams often record the same meeting in two systems. The CRM holds client context and status. The calendar holds times, attendees and logistics. Those records do not share an ID, and titles, times or locations can disagree. This service ingests both JSON files, matches likely pairs, builds unified meetings, and serves them through a REST API and a simple React UI.
 
-The application is built for the assessment’s fixed datasets. It is not a production system.
+Currently, the application reads data from the two provided JSON files, which represent the CRM and Calendar systems.
 
 ---
 
@@ -59,12 +59,15 @@ CRM JSON + Calendar JSON
 
 Processing runs once at startup. The API is read-only.
 
-| Choice | Why it fits this assessment |
-|---|---|
-| FastAPI | Clear JSON API and interactive docs at `/docs` |
-| React + TypeScript | Filtering, pagination and detail views without extra backend templates |
-| In-memory results | Two static files; no need for durable edits or review decisions. Processed results are lost when the app stops; the original JSON files stay unchanged. |
-| Docker Compose | One reproducible command for evaluators |
+## Tech Stack and Why I Chose It
+
+- **FastAPI:** I used FastAPI to build the REST APIs. It also provides interactive API documentation at `/docs`, making it easy to test the endpoints.
+
+- **React + TypeScript:** I chose React to build the frontend with search, filters, pagination, and meeting details. TypeScript helps catch type-related errors during development.
+
+- **In-memory storage:** Since the data currently comes from two JSON files and the application is read-only, I didn't see a need for a database. The data is processed and stored in memory whenever the application starts, without modifying the original JSON files.
+
+- **Docker Compose:** I wanted to keep the setup simple so that anyone reviewing the assessment could build and run the entire application with a single command.
 
 Detailed alternatives are in [docs/design-decisions.md](docs/design-decisions.md).
 
@@ -86,7 +89,7 @@ Missing evidence is omitted from the average; pairs still need enough coverage a
 
 After a match, preferred display values are chosen per field (CRM for client/owner/status/notes; Calendar for title/time/location/attendees). Both originals remain visible. Conflicts and disputed cancellations are not hidden. Within-source possible duplicates are flagged, never deleted.
 
-CRM-classified internal meetings also need title similarity ≥ 0.50 before automatic matching, so unrelated meetings that share a room and owner are not merged. A worked Crestview example is in the design document.
+CRM-classified internal meetings also need title similarity ≥ 0.50 before automatic matching, so unrelated meetings that share a room and owner are not merged. A worked Crestview example is in the design document.[docs/design-decisions.md](docs/design-decisions.md)
 
 ---
 
@@ -180,7 +183,7 @@ I used Claude Code and Cursor as my primary development tools, with ChatGPT supp
 
 ## Time spent
 
-Approximately 5–6 hours of active work, including problem analysis, implementation, testing, documentation and review.
+Approximately 4 hours of active work, including problem analysis, implementation, testing, documentation and review.
 
 ---
 
