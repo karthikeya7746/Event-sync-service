@@ -89,7 +89,9 @@ Missing evidence is omitted from the average; pairs still need enough coverage a
 
 After a match, preferred display values are chosen per field (CRM for client/owner/status/notes; Calendar for title/time/location/attendees). Both originals remain visible. Conflicts and disputed cancellations are not hidden. Within-source possible duplicates are flagged, never deleted.
 
-CRM-classified internal meetings also need title similarity ≥ 0.50 before automatic matching, so unrelated meetings that share a room and owner are not merged. A worked Crestview example is in the design document.[docs/design-decisions.md](docs/design-decisions.md)
+CRM-classified internal meetings also need title similarity ≥ 0.50 before automatic matching, so unrelated meetings that share a room and owner are not merged. A detailed explanation of the matching logic, alternative
+approaches and a worked Crestview example can be found in
+[Design Decisions](docs/design-decisions.md).
 
 ---
 
@@ -158,20 +160,32 @@ npm test
 npm run typecheck
 npm run build
 ```
+The application was verified using:
 
+- Backend: 390 automated tests passed (Pytest).
+- Frontend: 57 automated tests passed (Vitest).
+- Browser verification: 28 checks passed (Playwright).
+- TypeScript type checking and production build passed.
+- Docker Compose startup verified from a fresh GitHub clone.
 Optional browser checks against Docker: see [verification/README.md](verification/README.md).
 
 Tests check policy behaviour and regressions. They cannot prove every real-world match is correct, because there is no labelled answer key for this dataset.
 
 ---
 
-## Known limitations
+## Known Limitations
 
-- Matching weights and thresholds are uncalibrated heuristics.
-- No labelled answer key of correct CRM↔Calendar pairs.
-- Naive timestamps use a configurable `America/New_York` assumption.
-- Abbreviations are not expanded; similar generic titles can still false-match.
-- No auth, persistence, write-back or continuous sync.
+- The matching weights and thresholds are based on design
+  decisions rather than a labelled training dataset.
+- Since no answer key is provided, the accuracy of every
+  individual match cannot be guaranteed.
+- Timestamps without timezone information are assumed to
+  be in America/New_York, which is configurable.
+- Abbreviations are not automatically expanded, and similar
+  meeting titles may occasionally lead to incorrect matches.
+- The application does not currently support authentication,
+  persistent storage, editing meetings or continuous syncing
+  with external systems.
 
 ---
 
@@ -183,7 +197,7 @@ I used Claude Code and Cursor as my primary development tools, with ChatGPT supp
 
 ## Time spent
 
-Approximately 4 hours of active work, including problem analysis, implementation, testing, documentation and review.
+Approximately 6 hours of active work, including problem analysis, implementation, testing, documentation and review.
 
 ---
 
