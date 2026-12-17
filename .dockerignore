@@ -1,0 +1,18 @@
+# Keep the build context small and free of local artifacts and secrets.
+.git
+.gitignore
+.dockerignore
+**/.DS_Store
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.venv
+**/node_modules
+frontend/dist
+backend/tests
+# Datasets are mounted at runtime, documentation is not needed in the image.
+data
+docs
+*.md
+.env
+.env.*
