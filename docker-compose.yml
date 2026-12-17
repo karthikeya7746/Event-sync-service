@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    image: event-sync-service:local
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /app/data
+      DEFAULT_TIMEZONE: America/New_York
+      INTERNAL_DOMAINS: firma.com
+    volumes:
+      # Original datasets, mounted read-only so the service can never modify them.
+      - ./data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
