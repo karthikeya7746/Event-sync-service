@@ -6,11 +6,36 @@ Claude Code and Cursor were the primary implementation tools. ChatGPT supported 
 
 ---
 
-## Understanding the problem
+## Understanding the Problem
 
-Before writing application code, I worked through the brief and the two JSON files with AI assistance. The early analysis focused on practical questions: there is no shared meeting ID; titles and times disagree; some records exist in only one source; Summit Advisors conflicts on location; Crestview mixes naive and UTC timestamps; Pinnacle Group has competing Calendar rows; Atlas includes a nonstandard date and a repaired `[at]` email.
+Before starting the implementation, I used AI assistance to
+understand the requirements and analyze the two JSON files.
+I identified several challenges in the data:
 
-That pass also separated explicit requirements (ingest, reconcile, REST API, UI with provenance and conflicts, single-command start, README, AI docs, honest time spent) from engineering assumptions such as static files, a read-only UI, `America/New_York` for naive timestamps, and `firma.com` as the internal domain.
+- The CRM and Calendar records do not share a common meeting ID.
+- Meeting titles, times and locations can differ between the
+  two sources.
+- Some meetings exist in only one source.
+- Summit Advisors has different meeting locations in both sources.
+- Crestview has timestamps in different timezone formats.
+- Pinnacle Group has two potential Calendar matches for the
+  same CRM meeting.
+- Atlas contains an incorrectly formatted date and an email
+  address with `[at]` instead of `@`.
+
+I also separated the actual assessment requirements from
+the decisions I needed to make during implementation.
+
+The main requirements were to read both JSON files, match
+and combine meetings, build a REST API and a frontend, show
+where the information comes from, highlight conflicts,
+provide a single-command setup, and document the approach,
+AI usage and time spent.
+
+Since some details were not specified, I decided to use
+static JSON files, keep the application read-only, assume
+`America/New_York` for timestamps without timezone information,
+and treat `firma.com` as the internal company email domain.
 
 ---
 
